@@ -1,0 +1,23 @@
+{
+  "id": "stoplight-safety-tool",
+  "title": "Stoplight Safety Tool",
+  "description": "An anonymous 'stoplight' safety-signaling overlay. Each connected player gets a small draggable widget to set their own comfort color (green/yellow/red). Everyone sees a single shared aggregate light showing the highest color currently selected at the table, so the group can react to lines and veils being approached (yellow) or crossed (red) without exposing who signaled.",
+  "version": "1.0.2",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    { "name": "Andrew" }
+  ],
+  "esmodules": [ "scripts/stoplight.js" ],
+  "styles": [ "styles/stoplight.css" ],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "url": "",
+  "manifest": "",
+  "download": "",
+  "license": ""
+}

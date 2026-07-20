@@ -1,0 +1,19 @@
+{
+  "STOPLIGHT.SettingVisibilityName": "Visibility",
+  "STOPLIGHT.SettingVisibilityHint": "Controls who can see each player's individual color selection. Everyone always sees the shared aggregate light regardless of this setting. Note: full anonymity is enforced only at the UI level — the underlying data lives on each User document, which is technically visible to any client's console.",
+  "STOPLIGHT.VisibilityAnonymous": "Anonymous to everyone (only the aggregate light is shown)",
+  "STOPLIGHT.VisibilityGM": "GM sees individual selections, players see aggregate only",
+  "STOPLIGHT.VisibilityAll": "Visible to everyone (not anonymous)",
+  "STOPLIGHT.DragHint": "Drag to reposition",
+  "STOPLIGHT.LabelTable": "Table",
+  "STOPLIGHT.LabelYou": "You",
+  "STOPLIGHT.TableStatus": "Table status (click to expand)",
+  "STOPLIGHT.Green": "I'm comfortable (green)",
+  "STOPLIGHT.Yellow": "Approaching a line/veil (yellow)",
+  "STOPLIGHT.Red": "A line/veil has been crossed (red)",
+  "STOPLIGHT.ResetAll": "Reset everyone to green",
+  "STOPLIGHT.ResetConfirmTitle": "Reset Stoplight",
+  "STOPLIGHT.ResetConfirmContent": "Reset every player's stoplight color back to green?",
+  "STOPLIGHT.ResetNotification": "Stoplight reset to green for everyone.",
+  "STOPLIGHT.Anonymous": "Individual selections are hidden by the current visibility setting."
+}

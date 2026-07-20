@@ -1,0 +1,57 @@
+<div class="stoplight-widget-inner">
+
+  <div class="stoplight-drag" title="{{localize 'STOPLIGHT.DragHint'}}">
+    <i class="fa-solid fa-grip-lines"></i>
+  </div>
+
+  <div class="stoplight-section stoplight-section-table">
+    <span class="stoplight-label">{{localize 'STOPLIGHT.LabelTable'}}</span>
+    <button type="button"
+            class="stoplight-aggregate stoplight-{{aggregate}}"
+            data-action="toggleBreakdown"
+            title="{{localize 'STOPLIGHT.TableStatus'}}">
+    </button>
+  </div>
+
+  <div class="stoplight-divider"></div>
+
+  <div class="stoplight-section stoplight-section-you">
+    <span class="stoplight-label">{{localize 'STOPLIGHT.LabelYou'}}</span>
+    <div class="stoplight-buttons">
+      <button type="button"
+              class="stoplight-btn stoplight-green {{#if isGreen}}selected{{/if}}"
+              data-action="setColor" data-color="green"
+              title="{{localize 'STOPLIGHT.Green'}}"></button>
+      <button type="button"
+              class="stoplight-btn stoplight-yellow {{#if isYellow}}selected{{/if}}"
+              data-action="setColor" data-color="yellow"
+              title="{{localize 'STOPLIGHT.Yellow'}}"></button>
+      <button type="button"
+              class="stoplight-btn stoplight-red {{#if isRed}}selected{{/if}}"
+              data-action="setColor" data-color="red"
+              title="{{localize 'STOPLIGHT.Red'}}"></button>
+    </div>
+  </div>
+
+  {{#if isGM}}
+    <button type="button" class="stoplight-reset" data-action="resetAll"
+            title="{{localize 'STOPLIGHT.ResetAll'}}">
+      <i class="fa-solid fa-rotate-left"></i>
+    </button>
+  {{/if}}
+
+  {{#if expanded}}
+    <div class="stoplight-breakdown">
+      {{#if showBreakdown}}
+        <ul>
+          {{#each breakdown}}
+            <li><span class="stoplight-dot stoplight-{{this.color}}"></span>{{this.name}}</li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <p class="stoplight-hidden-msg">{{localize 'STOPLIGHT.Anonymous'}}</p>
+      {{/if}}
+    </div>
+  {{/if}}
+
+</div>

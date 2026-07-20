@@ -1,0 +1,237 @@
+/* Force this frameless widget out of normal document flow no matter what
+   system/module CSS is also loaded. Frameless (window.frame:false) AppV2
+   instances are not guaranteed a `.application` base class the way framed
+   windows are, so we don't rely on core styling for positioning here. */
+#stoplight-widget {
+  position: fixed !important;
+  top: 24px;
+  left: 24px;
+  z-index: 200;
+  margin: 0 !important;
+  background: none;
+  box-shadow: none;
+  border: none;
+  pointer-events: none;
+}
+
+#stoplight-widget * {
+  box-sizing: border-box;
+}
+
+#stoplight-widget .window-content {
+  background: none;
+  padding: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stoplight-widget-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 20, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  color: #eee;
+  font-family: var(--font-primary, sans-serif);
+  position: relative;
+  width: max-content;
+}
+
+.stoplight-drag {
+  cursor: grab;
+  opacity: 0.55;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+  flex: 0 0 auto;
+}
+.stoplight-drag:active {
+  cursor: grabbing;
+}
+
+/* --- Labeled sections: keeps "the table's" light and "your own"
+   selection visually unambiguous, instead of a single row of
+   same-looking dots. --- */
+.stoplight-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.stoplight-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.55;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stoplight-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 0;
+  background: rgba(255, 255, 255, 0.18);
+  flex: 0 0 1px;
+}
+
+.stoplight-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- Bulletproof circles ---
+   Buttons can pick up min-width/padding/line-height from core or
+   system button styles; pin every dimension explicitly (with
+   !important where it matters) so these always render as perfect
+   circles rather than being stretched into ovals/pills. */
+.stoplight-btn,
+.stoplight-aggregate {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  box-sizing: border-box;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0;
+  font-size: 0;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.stoplight-btn {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  opacity: 0.55;
+  transition: opacity 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.stoplight-btn:hover {
+  opacity: 0.85;
+  transform: scale(1.1);
+}
+
+.stoplight-btn.selected {
+  opacity: 1;
+  border-color: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  transform: scale(1.05);
+}
+
+/* The table/aggregate light is deliberately bigger and framed with a
+   thicker double ring so it reads as "the shared status", distinct
+   from the smaller personal-selection dots next to it. */
+.stoplight-aggregate {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px;
+  min-height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  border: 3px solid #fff;
+  outline: 1px solid rgba(0, 0, 0, 0.4);
+  outline-offset: 1px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stoplight-green,
+.stoplight-dot.stoplight-green {
+  background-color: #2ecc71;
+}
+.stoplight-yellow,
+.stoplight-dot.stoplight-yellow {
+  background-color: #f1c40f;
+}
+.stoplight-red,
+.stoplight-dot.stoplight-red {
+  background-color: #e74c3c;
+}
+
+.stoplight-aggregate.stoplight-red {
+  box-shadow: 0 0 12px 3px rgba(231, 76, 60, 0.95);
+  animation: stoplight-pulse 1.4s infinite ease-in-out;
+}
+.stoplight-aggregate.stoplight-yellow {
+  box-shadow: 0 0 9px 2px rgba(241, 196, 15, 0.85);
+}
+
+@keyframes stoplight-pulse {
+  0%, 100% { box-shadow: 0 0 7px 2px rgba(231, 76, 60, 0.75); }
+  50% { box-shadow: 0 0 16px 5px rgba(231, 76, 60, 1); }
+}
+
+.stoplight-reset {
+  background: none;
+  border: none;
+  color: #ccc;
+  opacity: 0.6;
+  cursor: pointer;
+  flex: 0 0 auto;
+  padding: 2px 4px;
+}
+.stoplight-reset:hover {
+  opacity: 1;
+  color: #fff;
+}
+
+.stoplight-breakdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: rgba(20, 20, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 140px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.stoplight-breakdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stoplight-breakdown li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #eee;
+}
+
+.stoplight-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+
+.stoplight-hidden-msg {
+  margin: 0;
+  font-size: 12px;
+  font-style: italic;
+  color: #ccc;
+  max-width: 160px;
+}
