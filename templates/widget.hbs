@@ -19,6 +19,10 @@
     <span class="stoplight-label">{{localize 'STOPLIGHT.LabelYou'}}</span>
     <div class="stoplight-buttons">
       <button type="button"
+              class="stoplight-btn stoplight-pink {{#if isPink}}selected{{/if}}"
+              data-action="setColor" data-color="pink"
+              title="{{localize 'STOPLIGHT.Pink'}}"></button>
+      <button type="button"
               class="stoplight-btn stoplight-green {{#if isGreen}}selected{{/if}}"
               data-action="setColor" data-color="green"
               title="{{localize 'STOPLIGHT.Green'}}"></button>

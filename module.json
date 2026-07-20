@@ -1,8 +1,8 @@
 {
   "id": "stoplight-safety-tool",
   "title": "Stoplight Safety Tool",
-  "description": "An anonymous 'stoplight' safety-signaling overlay. Each connected player gets a small draggable widget to set their own comfort color (green/yellow/red). Everyone sees a single shared aggregate light showing the highest color currently selected at the table, so the group can react to lines and veils being approached (yellow) or crossed (red) without exposing who signaled.",
-  "version": "1.0.2",
+  "description": "An anonymous 'stoplight' safety-signaling overlay. Each connected player gets a small draggable widget to set their own comfort color (hot pink/green/yellow/red). Everyone sees a single shared aggregate light showing the highest-priority color currently selected at the table, so the group can react to lines and veils being approached (yellow) or crossed (red) without exposing who signaled — plus a hot pink 'Hell Yeah!' option to flag when a scene is landing especially well.",
+  "version": "1.0.3",
   "compatibility": {
     "minimum": "12",
     "verified": "14",
@@ -18,7 +18,7 @@
   ],
   "url": "https://github.com/therealmacguffin/stoplight-safety-tool",
   "manifest": "https://github.com/therealmacguffin/stoplight-safety-tool/releases/latest/download/module.json",
-  "download": "https://github.com/therealmacguffin/stoplight-safety-tool/releases/download/1.0.2/module.zip",
-  "bugs": "https://github.com/therealmacguffin/stoplight-safety-tool/issues"
+  "download": "https://github.com/therealmacguffin/stoplight-safety-tool/releases/download/1.0.3/module.zip",
+  "bugs": "https://github.com/therealmacguffin/stoplight-safety-tool/issues",
   "license": ""
 }

@@ -1,10 +1,17 @@
 /**
  * Stoplight Safety Tool
  * -----------------------------------------------------------------------
- * Gives every connected client a small draggable widget with three buttons
- * (green / yellow / red) for signaling their own comfort level, plus a
- * shared "aggregate" light showing the highest color currently selected
- * by anyone active at the table.
+ * Gives every connected client a small draggable widget with four buttons
+ * (hot pink / green / yellow / red) for signaling their own comfort level,
+ * plus a shared "aggregate" light showing the highest-priority color
+ * currently selected by anyone active at the table.
+ *
+ * Hot pink ("Hell Yeah!") notes:
+ * Pink is not a safety-escalation color like yellow/red — it's a positive
+ * "this scene is landing great" signal. It ranks above green but below
+ * yellow/red in the aggregate (see COLOR_RANK), so the shared light will
+ * proudly show pink when the table's vibing and nobody has a concern, but
+ * a real yellow/red signal always takes priority and is never masked by it.
  *
  * Design notes / anonymity caveat:
  * Each user's color is stored as a flag on their own User document
@@ -32,8 +39,8 @@
 
 const MODULE_ID = "stoplight-safety-tool";
 
-const COLORS = ["green", "yellow", "red"];
-const COLOR_RANK = { green: 0, yellow: 1, red: 2 };
+const COLORS = ["pink", "green", "yellow", "red"];
+const COLOR_RANK = { green: 0, pink: 1, yellow: 2, red: 3 };
 
 /** Read a user's current stoplight color, defaulting to green. */
 function getUserColor(user) {
@@ -110,6 +117,7 @@ class StoplightWidget extends foundry.applications.api.HandlebarsApplicationMixi
     return {
       isGM: game.user.isGM,
       myColor,
+      isPink: myColor === "pink",
       isGreen: myColor === "green",
       isYellow: myColor === "yellow",
       isRed: myColor === "red",

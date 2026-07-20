@@ -5,7 +5,8 @@ An anonymous stoplight/X-Card style safety-signaling module for Foundry VTT (v12
 ## What it does
 
 - Every connected client gets a small draggable widget (bottom-left by default — drag it anywhere via the grip handle).
-- The widget has two clearly labeled sections: **Table** (a single larger ring-bordered light showing the highest color anyone has currently selected) and **You** (your own three small green/yellow/red buttons).
+- The widget has two clearly labeled sections: **Table** (a single larger ring-bordered light showing the highest-priority color anyone has currently selected) and **You** (your own four small buttons: hot pink, green, yellow, red).
+- **Hot pink** ("Hell Yeah!") is a bonus, non-safety signal for when a scene is landing especially well. It only shows up on the shared Table light when nobody currently has yellow or red selected — a real safety signal always takes priority and is never hidden behind a celebratory one.
 - Click the **Table** light to expand a breakdown panel (who's currently what color) — only shown if the **Visibility** setting allows it.
 - The GM gets a reset button that sets everyone back to green (with a confirmation prompt), for use after a break or scene change.
 
@@ -29,6 +30,10 @@ Visibility choices:
 - **Visible to everyone**: not anonymous, functions as a shared status board.
 
 ## Changelog
+
+**1.0.3**
+- Added a hot pink "Hell Yeah!" button, to the left of green, for flagging that a scene is landing especially well. Ranked above green but below yellow/red in the shared Table light, so it never masks an active safety signal.
+- Fixed invalid JSON in `module.json` (a missing comma after `bugs` was breaking module load entirely).
 
 **1.0.2**
 - Widget redesigned with labeled "Table" / "You" sections and a divider so the shared aggregate light can't be confused with your own personal selection.
